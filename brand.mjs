@@ -57,6 +57,8 @@ export const glyphs = {
         <path d="M76 92 H128 M76 116 H128 M76 140 H108"/>`,
   "herdr-subagent": `<rect x="28" y="40" width="144" height="120" rx="12"/><path d="M100 40 V160 M100 100 H172"/>
         <path d="M46 78 L60 90 L46 102 M68 102 H82"/><path d="M116 70 H152 M116 130 H144"/>`,
+  "session-wrap-up": `<path d="M36 76 L56 40 H144 L164 76 V160 H36 Z"/><path d="M36 76 H164 M100 40 V76"/>
+        <path d="M72 116 L92 136 L130 98"/>`,
   "anthropic-document-skills": `<path d="M78 40 H134 L156 62 V150"/><path d="M64 54 H120 L142 76 V164"/>
         <path d="M44 68 H104 L128 92 V178 H44 Z"/><path d="M62 112 H108 M62 134 H108 M62 156 H92"/>`,
   "agent-guardrails": `<path d="M48 56 V164 M152 56 V164 M36 84 H164 M36 124 H164"/>
@@ -92,6 +94,8 @@ export const tools = [
   { name: "herdr-subagent", group: "more", accent: "#F29BC0", kind: "Agent Skill", install: "install",
     harnesses: ["opencode", "agy", "codex", "claude"], harnessLabel: "Drives", needs: "herdr",
     tagline: "Run another coding agent as a visible, steerable pseudo-subagent in a herdr pane, reporting back through a compact file." },
+  { name: "session-wrap-up", group: "more", accent: "#F0A35E", kind: "Agent Skill", install: "install",
+    tagline: "Close a session cleanly: find uncommitted work and loose ends, tidy up what is safe, and hand over to the next session." },
   { name: "agent-guardrails", group: "more", accent: "#F2786D", kind: "Permissions & hooks", install: "install",
     tagline: "Scoped permission allowlists and a protected-branch push guard, for teams that can't use bypass mode." },
   { name: "anthropic-document-skills", group: "more", accent: "#E8CF6A", kind: "Unofficial packaging", install: "install",
