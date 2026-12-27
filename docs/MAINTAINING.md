@@ -12,6 +12,7 @@ org's brand assets: the logo and each repository's social preview card.
 | `scripts/build-site.mjs` | Writes `site/index.html` and `site/favicon.svg` |
 | `scripts/render-images.mjs` | Renders `brand/` (logo PNGs, social cards) and `site/assets/og.png` with headless Chrome |
 | `scripts/check.mjs` | Checks that `site/` is up to date, that the README covers every toolkit, and that links resolve |
+| `DOX.md` | The rules for coding agents working here; `AGENTS.md`, `CLAUDE.md`, and `.gemini/` only point to it |
 | `site/` | Generated site, committed; the Pages workflow publishes it as is |
 | `brand/` | Generated logo and social preview cards, uploaded to GitHub by hand |
 
