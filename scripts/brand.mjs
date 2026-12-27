@@ -2,6 +2,7 @@
 
 export const SITE_URL = "https://agenttooling.lazyway.io/";
 export const ORG_URL = "https://github.com/AgentTooling";
+export const SERIES = "agent-tooling-series"; // this repository
 
 export const C = {
   ink: "#11151B",

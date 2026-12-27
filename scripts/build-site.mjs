@@ -1,13 +1,13 @@
-// Generates the static site in ./docs (the GitHub Pages source). No dependencies.
-// Usage: node build-site.mjs
+// Generates the static site in site/, which .github/workflows/pages.yml publishes. No dependencies.
+// Usage: node scripts/build-site.mjs [out_dir]   (default: site)
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { C, ORG_URL, SITE_URL, SIX, badge, esc, mark, tools } from "./brand.mjs";
 
-const root = dirname(fileURLToPath(import.meta.url));
-const docs = join(root, "docs");
-mkdirSync(join(docs, "assets"), { recursive: true });
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const out = process.argv[2] ? resolve(process.argv[2]) : join(root, "site");
+mkdirSync(out, { recursive: true });
 
 const title = "AgentTooling";
 const description =
@@ -245,8 +245,6 @@ ${section("more", "More tools", "Narrower tools for specific setups.", "more")}
 </html>
 `;
 
-writeFileSync(join(docs, "index.html"), html);
-writeFileSync(join(docs, "favicon.svg"), mark(64));
-writeFileSync(join(docs, "CNAME"), new URL(SITE_URL).hostname + "\n");
-writeFileSync(join(docs, ".nojekyll"), "");
-console.log("built docs/");
+writeFileSync(join(out, "index.html"), html);
+writeFileSync(join(out, "favicon.svg"), mark(64));
+console.log(`built ${out}`);

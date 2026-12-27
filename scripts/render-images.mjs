@@ -1,15 +1,15 @@
 // Renders the org logo, per-repo social preview cards, and the site's Open Graph image with headless Chrome.
-// Usage: node render-images.mjs   (macOS; set CHROME to override the browser path)
+// Usage: node scripts/render-images.mjs   (macOS; set CHROME to override the browser path)
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { C, SIX, badge, esc, logoSvg, mark, tools } from "./brand.mjs";
+import { C, SERIES, SIX, badge, esc, logoSvg, mark, tools } from "./brand.mjs";
 
-const root = dirname(fileURLToPath(import.meta.url));
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const brandDir = join(root, "brand");
-const assetsDir = join(root, "docs", "assets");
+const assetsDir = join(root, "site", "assets");
 mkdirSync(brandDir, { recursive: true });
 mkdirSync(assetsDir, { recursive: true });
 const scratch = mkdtempSync(join(tmpdir(), "agenttooling-render-"));
@@ -57,14 +57,15 @@ function repoCard(t) {
   <div class="stripe"></div></div></body></html>`;
 }
 
-function orgCard() {
+// The org card is the site's Open Graph image and, with the repository path, the series repo's social card.
+function orgCard(path = "") {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${base}${cardCss(C.brand)}
   .body{position:absolute;left:80px;top:150px;width:760px}
   h1{font-size:96px;line-height:1;font-weight:750;letter-spacing:-.035em;margin-bottom:28px}
   .tag{font-size:32px;line-height:1.35;color:${C.body};max-width:720px}
   .art{position:absolute;right:90px;top:140px}
   </style></head><body><div class="card">
-  <div class="top"><div class="org"></div><div class="url mono">github.com/AgentTooling</div></div>
+  <div class="top"><div class="org"></div><div class="url mono">github.com/AgentTooling${path}</div></div>
   <div class="body"><h1>AgentTooling</h1>
     <p class="tag">Skills, rules, and installers for coding agents, written once and used in every harness.</p></div>
   <div class="art">${mark(360)}</div>
@@ -87,7 +88,8 @@ try {
   }
   for (const t of tools) shoot(repoCard(t), join(brandDir, `social-${t.name}.png`), 1280, 640);
   shoot(orgCard(), join(assetsDir, "og.png"), 1280, 640);
-  console.log(`rendered ${3 + tools.length} images`);
+  shoot(orgCard(`/${SERIES}`), join(brandDir, `social-${SERIES}.png`), 1280, 640);
+  console.log(`rendered ${4 + tools.length} images`);
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
